@@ -18,6 +18,7 @@
 - [PHASE2_TASK2.md](PHASE2_TASK2.md)：Phase 2 / Task 2 注册表、安装事务与私有存储。
 - [PHASE2_TASK3.md](PHASE2_TASK3.md)：Phase 2 / Task 3 插件工作区与 Phase 2 收尾。
 - [PHASE3_TASK1.md](PHASE3_TASK1.md)：Phase 3 / Task 1 AI Gateway 契约与 Provider 注册基础。
+- [PHASE3_TASK2.md](PHASE3_TASK2.md)：Phase 3 / Task 2 凭据引用与 OpenAI-compatible Provider。
 - [ROADMAP.md](ROADMAP.md)：分阶段计划、验收门槛和风险清单。
 
 ## 当前状态
