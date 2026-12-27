@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/Pt-ll/OI-Desk/backend/ai"
 	"github.com/Pt-ll/OI-Desk/backend/database"
 	"github.com/Pt-ll/OI-Desk/backend/plugins"
 )
@@ -17,6 +18,7 @@ type Runtime struct {
 	DB       *sql.DB
 	Settings *database.SettingsStore
 	Plugins  *plugins.Manager
+	AI       *ai.Gateway
 	Logger   *slog.Logger
 	logFile  *os.File
 }
@@ -58,7 +60,7 @@ func Bootstrap(ctx context.Context, appName, dataDirOverride string) (*Runtime, 
 		_ = db.Close()
 		return nil, err
 	}
-	return &Runtime{Paths: paths, DB: db, Settings: database.NewSettingsStore(db), Plugins: manager, Logger: NewLogger(logFile), logFile: logFile}, nil
+	return &Runtime{Paths: paths, DB: db, Settings: database.NewSettingsStore(db), Plugins: manager, AI: ai.NewGateway(nil), Logger: NewLogger(logFile), logFile: logFile}, nil
 }
 
 func (r *Runtime) Close() error {
