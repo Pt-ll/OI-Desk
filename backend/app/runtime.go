@@ -19,6 +19,7 @@ type Runtime struct {
 	Settings *database.SettingsStore
 	Plugins  *plugins.Manager
 	AI       *ai.Gateway
+	AIConfig *ai.ConfigStore
 	Logger   *slog.Logger
 	logFile  *os.File
 }
@@ -60,7 +61,7 @@ func Bootstrap(ctx context.Context, appName, dataDirOverride string) (*Runtime, 
 		_ = db.Close()
 		return nil, err
 	}
-	return &Runtime{Paths: paths, DB: db, Settings: database.NewSettingsStore(db), Plugins: manager, AI: ai.NewGateway(nil), Logger: NewLogger(logFile), logFile: logFile}, nil
+	return &Runtime{Paths: paths, DB: db, Settings: database.NewSettingsStore(db), Plugins: manager, AI: ai.NewGateway(nil), AIConfig: ai.NewConfigStore(db), Logger: NewLogger(logFile), logFile: logFile}, nil
 }
 
 func (r *Runtime) Close() error {

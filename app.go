@@ -7,6 +7,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/Pt-ll/OI-Desk/backend/ai"
 	foundation "github.com/Pt-ll/OI-Desk/backend/app"
 	"github.com/Pt-ll/OI-Desk/backend/plugins"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
@@ -134,8 +135,29 @@ func (a *App) UninstallPlugin(pluginID string, removeData bool) error {
 	return a.foundation.Plugins.Uninstall(a.ctx, pluginID, removeData)
 }
 
+func (a *App) ListAIProviders() ([]ai.ProviderConfig, error) {
+	if a.foundation == nil {
+		return nil, errors.New("application foundation is not initialized")
+	}
+	return a.foundation.AIConfig.ListProviders(a.ctx)
+}
+func (a *App) SaveAIProvider(provider ai.ProviderConfig) error {
+	if a.foundation == nil {
+		return errors.New("application foundation is not initialized")
+	}
+	return a.foundation.AIConfig.UpsertProvider(a.ctx, provider)
+}
+func (a *App) DeleteAIProvider(id string) error {
+	if a.foundation == nil {
+		return errors.New("application foundation is not initialized")
+	}
+	return a.foundation.AIConfig.DeleteProvider(a.ctx, id)
+}
+
 func (a *App) ListPlugins() ([]plugins.Record, error) {
-	if a.foundation == nil || a.foundation.Plugins == nil { return nil, errors.New("plugin runtime is not initialized") }
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return nil, errors.New("plugin runtime is not initialized")
+	}
 	return a.foundation.Plugins.List(a.ctx)
 }
 

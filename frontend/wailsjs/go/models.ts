@@ -1,3 +1,34 @@
+export namespace ai {
+
+	export class ProviderConfig {
+	    ID: string;
+	    Name: string;
+	    ProviderType: string;
+	    BaseURL: string;
+	    APIMode: string;
+	    CredentialRef: string;
+	    Enabled: boolean;
+	    ConfigJSON: string;
+
+	    static createFrom(source: any = {}) {
+	        return new ProviderConfig(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.ID = source["ID"];
+	        this.Name = source["Name"];
+	        this.ProviderType = source["ProviderType"];
+	        this.BaseURL = source["BaseURL"];
+	        this.APIMode = source["APIMode"];
+	        this.CredentialRef = source["CredentialRef"];
+	        this.Enabled = source["Enabled"];
+	        this.ConfigJSON = source["ConfigJSON"];
+	    }
+	}
+
+}
+
 export namespace main {
 
 	export class SettingDTO {

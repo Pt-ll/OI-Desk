@@ -20,7 +20,7 @@ Phase 0 已完成设计材料、Git/Wails 最小工程初始化、Go/Vue/TypeScr
 
 每个阶段只交付一个明确目标；格式化、相关测试、编译、安全检查和文档更新是阶段完成条件。未通过验收不得进入下一阶段。
 
-当前进度：Phase 0、Phase 1 和 Phase 2 已完成；Phase 3 / Task 1–2 已建立 AI Gateway 契约、凭据引用和 OpenAI-compatible Provider。本机 fixture 已通过，下一步接入 Provider 配置 API 和前端设置页面。
+当前进度：Phase 0、Phase 1 和 Phase 2 已完成；Phase 3 / Task 1–3 已建立 AI Gateway 契约、凭据引用、OpenAI-compatible Provider、Provider 配置 API 和前端设置页面。下一步接入连接测试、模型配置和用量记录。
 
 ## 3. 潜在技术风险
 
