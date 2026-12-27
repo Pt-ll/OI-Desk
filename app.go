@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/Pt-ll/OI-Desk/backend/ai"
@@ -152,6 +153,47 @@ func (a *App) DeleteAIProvider(id string) error {
 		return errors.New("application foundation is not initialized")
 	}
 	return a.foundation.AIConfig.DeleteProvider(a.ctx, id)
+}
+func (a *App) ListAIModels(providerID string) ([]ai.ModelConfig, error) {
+	if a.foundation == nil {
+		return nil, errors.New("application foundation is not initialized")
+	}
+	return a.foundation.AIConfig.ListModels(a.ctx, providerID)
+}
+func (a *App) SaveAIModel(model ai.ModelConfig) error {
+	if a.foundation == nil {
+		return errors.New("application foundation is not initialized")
+	}
+	return a.foundation.AIConfig.UpsertModel(a.ctx, model)
+}
+func (a *App) DeleteAIModel(providerID, modelID string) error {
+	if a.foundation == nil {
+		return errors.New("application foundation is not initialized")
+	}
+	return a.foundation.AIConfig.DeleteModel(a.ctx, providerID, modelID)
+}
+func (a *App) TestAIProvider(providerID, modelID string) error {
+	if a.foundation == nil {
+		return errors.New("application foundation is not initialized")
+	}
+	providers, err := a.foundation.AIConfig.ListProviders(a.ctx)
+	if err != nil {
+		return err
+	}
+	for _, cfg := range providers {
+		if cfg.ID == providerID {
+			parts := strings.SplitN(cfg.CredentialRef, "/", 2)
+			if len(parts) != 2 {
+				return errors.New("credential reference must be service/account")
+			}
+			provider, err := ai.NewOpenAICompatible(cfg.ID, cfg.BaseURL, parts[0], parts[1], ai.SystemCredentialStore{}, nil)
+			if err != nil {
+				return err
+			}
+			return provider.TestConnection(a.ctx, modelID)
+		}
+	}
+	return errors.New("AI provider not found")
 }
 
 func (a *App) ListPlugins() ([]plugins.Record, error) {

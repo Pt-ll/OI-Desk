@@ -4,6 +4,8 @@ import {main} from '../models';
 import {plugins} from '../models';
 import {ai} from '../models';
 
+export function DeleteAIModel(arg1:string,arg2:string):Promise<void>;
+
 export function DeleteAIProvider(arg1:string):Promise<void>;
 
 export function DeleteSetting(arg1:string):Promise<void>;
@@ -13,6 +15,8 @@ export function GetSetting(arg1:string):Promise<main.SettingDTO>;
 export function Greet(arg1:string):Promise<string>;
 
 export function InstallPlugin(arg1:string):Promise<plugins.Record>;
+
+export function ListAIModels(arg1:string):Promise<Array<ai.ModelConfig>>;
 
 export function ListAIProviders():Promise<Array<ai.ProviderConfig>>;
 
@@ -24,6 +28,8 @@ export function PluginStorageSet(arg1:string,arg2:string,arg3:string):Promise<vo
 
 export function ReportFrontendProbe(arg1:boolean,arg2:boolean):Promise<void>;
 
+export function SaveAIModel(arg1:ai.ModelConfig):Promise<void>;
+
 export function SaveAIProvider(arg1:ai.ProviderConfig):Promise<void>;
 
 export function SetPluginEnabled(arg1:string,arg2:boolean):Promise<void>;
@@ -31,5 +37,7 @@ export function SetPluginEnabled(arg1:string,arg2:boolean):Promise<void>;
 export function SetPluginPermission(arg1:string,arg2:string,arg3:boolean):Promise<void>;
 
 export function SetSetting(arg1:string,arg2:string,arg3:string):Promise<void>;
+
+export function TestAIProvider(arg1:string,arg2:string):Promise<void>;
 
 export function UninstallPlugin(arg1:string,arg2:boolean):Promise<void>;

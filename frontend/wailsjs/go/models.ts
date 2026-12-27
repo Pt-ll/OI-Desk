@@ -1,5 +1,25 @@
 export namespace ai {
 
+	export class ModelConfig {
+	    ProviderID: string;
+	    ModelID: string;
+	    DisplayName: string;
+	    CapabilitiesJSON: string;
+	    Enabled: boolean;
+
+	    static createFrom(source: any = {}) {
+	        return new ModelConfig(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.ProviderID = source["ProviderID"];
+	        this.ModelID = source["ModelID"];
+	        this.DisplayName = source["DisplayName"];
+	        this.CapabilitiesJSON = source["CapabilitiesJSON"];
+	        this.Enabled = source["Enabled"];
+	    }
+	}
 	export class ProviderConfig {
 	    ID: string;
 	    Name: string;

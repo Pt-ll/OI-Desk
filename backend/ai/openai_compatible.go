@@ -27,6 +27,10 @@ func NewOpenAICompatible(id, baseURL, service, account string, credentials Crede
 	return &OpenAICompatible{id: id, baseURL: strings.TrimRight(baseURL, "/"), credentialService: service, credentialAccount: account, credentials: credentials, client: client}, nil
 }
 func (p *OpenAICompatible) ID() string { return p.id }
+func (p *OpenAICompatible) TestConnection(ctx context.Context, modelID string) error {
+	_, err := p.Chat(ctx, Request{ProviderID: p.id, ModelID: modelID, CallerType: "core", Messages: []Message{{Role: "user", Content: "ping"}}, MaxTokens: 1})
+	return err
+}
 func (p *OpenAICompatible) request(ctx context.Context, req Request, stream bool) (*http.Response, error) {
 	key, err := p.credentials.Get(p.credentialService, p.credentialAccount)
 	if err != nil {

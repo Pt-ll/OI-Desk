@@ -20,6 +20,7 @@
 - [PHASE3_TASK1.md](PHASE3_TASK1.md)：Phase 3 / Task 1 AI Gateway 契约与 Provider 注册基础。
 - [PHASE3_TASK2.md](PHASE3_TASK2.md)：Phase 3 / Task 2 凭据引用与 OpenAI-compatible Provider。
 - [PHASE3_TASK3.md](PHASE3_TASK3.md)：Phase 3 / Task 3 Provider 配置 API 与前端设置页。
+- [PHASE3_TASK4.md](PHASE3_TASK4.md)：Phase 3 / Task 4 模型配置、连接测试与用量记录。
 - [ROADMAP.md](ROADMAP.md)：分阶段计划、验收门槛和风险清单。
 
 ## 当前状态

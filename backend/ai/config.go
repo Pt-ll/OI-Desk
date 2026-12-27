@@ -56,6 +56,32 @@ func (s *ConfigStore) DeleteProvider(ctx context.Context, id string) error {
 	_, err := s.db.ExecContext(ctx, `DELETE FROM ai_providers WHERE id=?`, id)
 	return err
 }
+func (s *ConfigStore) ListModels(ctx context.Context, providerID string) ([]ModelConfig, error) {
+	rows, err := s.db.QueryContext(ctx, `SELECT provider_id,model_id,display_name,capabilities_json,enabled FROM ai_models WHERE provider_id=? ORDER BY model_id`, providerID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var result []ModelConfig
+	for rows.Next() {
+		var m ModelConfig
+		var enabled int
+		if err := rows.Scan(&m.ProviderID, &m.ModelID, &m.DisplayName, &m.CapabilitiesJSON, &enabled); err != nil {
+			return nil, err
+		}
+		m.Enabled = enabled == 1
+		result = append(result, m)
+	}
+	return result, rows.Err()
+}
+func (s *ConfigStore) DeleteModel(ctx context.Context, providerID, modelID string) error {
+	_, err := s.db.ExecContext(ctx, `DELETE FROM ai_models WHERE provider_id=? AND model_id=?`, providerID, modelID)
+	return err
+}
+func (s *ConfigStore) RecordUsage(ctx context.Context, providerID, modelID, callerType, callerID, status string, inputTokens, outputTokens, durationMS int) error {
+	_, err := s.db.ExecContext(ctx, `INSERT INTO ai_usage(provider_id,model_id,caller_type,caller_id,request_status,input_tokens,output_tokens,duration_ms,created_at) VALUES(?,?,?,?,?,?,?,?,?)`, providerID, modelID, callerType, callerID, status, inputTokens, outputTokens, durationMS, time.Now().UTC().Format(time.RFC3339Nano))
+	return err
+}
 func (s *ConfigStore) UpsertModel(ctx context.Context, model ModelConfig) error {
 	if model.ProviderID == "" || model.ModelID == "" {
 		return errors.New("provider and model are required")
