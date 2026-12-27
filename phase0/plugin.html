@@ -38,6 +38,6 @@
       if (item) { clearTimeout(item.timer); pending.delete(data.id); item.resolve(data); }
     };
     port.start();
-    port.postMessage({type:'hello', nonce:event.data.nonce, apiVersion:1});
+    port.postMessage({type:'hello', nonce:event.data.nonce, pluginId:event.data.pluginId, apiVersion:1});
   }, {once:true});
 </script>

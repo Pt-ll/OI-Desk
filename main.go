@@ -4,6 +4,9 @@ import (
 	"embed"
 	"io/fs"
 	"net/http"
+	"os"
+	"path/filepath"
+	"strings"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
@@ -23,7 +26,15 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	probeHandler := http.StripPrefix("/phase0/", http.FileServer(http.FS(probeFiles)))
+	probeHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasPrefix(r.URL.Path, "/phase0/") { http.StripPrefix("/phase0/", http.FileServer(http.FS(probeFiles))).ServeHTTP(w, r); return }
+		if strings.HasPrefix(r.URL.Path, "/plugins/") && app.foundation != nil && app.foundation.Plugins != nil {
+			parts := strings.SplitN(strings.TrimPrefix(r.URL.Path, "/plugins/"), "/", 2)
+			if len(parts) == 2 { if file, err := app.foundation.Plugins.AssetPath(r.Context(), parts[0], parts[1]); err == nil { http.ServeFile(w, r, filepath.Clean(file)); return } }
+		}
+		if _, err := os.Stat(r.URL.Path); err != nil { http.NotFound(w, r); return }
+		http.NotFound(w, r)
+	})
 
 	// Create application with options
 	err = wails.Run(&options.App{

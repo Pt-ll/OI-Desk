@@ -14,10 +14,38 @@ export function Greet(arg1) {
   return window['go']['main']['App']['Greet'](arg1);
 }
 
+export function InstallPlugin(arg1) {
+  return window['go']['main']['App']['InstallPlugin'](arg1);
+}
+
+export function ListPlugins() {
+  return window['go']['main']['App']['ListPlugins']();
+}
+
+export function PluginStorageGet(arg1, arg2) {
+  return window['go']['main']['App']['PluginStorageGet'](arg1, arg2);
+}
+
+export function PluginStorageSet(arg1, arg2, arg3) {
+  return window['go']['main']['App']['PluginStorageSet'](arg1, arg2, arg3);
+}
+
 export function ReportFrontendProbe(arg1, arg2) {
   return window['go']['main']['App']['ReportFrontendProbe'](arg1, arg2);
 }
 
+export function SetPluginEnabled(arg1, arg2) {
+  return window['go']['main']['App']['SetPluginEnabled'](arg1, arg2);
+}
+
+export function SetPluginPermission(arg1, arg2, arg3) {
+  return window['go']['main']['App']['SetPluginPermission'](arg1, arg2, arg3);
+}
+
 export function SetSetting(arg1, arg2, arg3) {
   return window['go']['main']['App']['SetSetting'](arg1, arg2, arg3);
+}
+
+export function UninstallPlugin(arg1, arg2) {
+  return window['go']['main']['App']['UninstallPlugin'](arg1, arg2);
 }

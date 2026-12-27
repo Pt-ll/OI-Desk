@@ -1,16 +1,16 @@
 export namespace main {
-	
+
 	export class SettingDTO {
 	    key: string;
 	    valueJson: string;
 	    valueType: string;
 	    createdAt: string;
 	    updatedAt: string;
-	
+
 	    static createFrom(source: any = {}) {
 	        return new SettingDTO(source);
 	    }
-	
+
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.key = source["key"];
@@ -18,6 +18,37 @@ export namespace main {
 	        this.valueType = source["valueType"];
 	        this.createdAt = source["createdAt"];
 	        this.updatedAt = source["updatedAt"];
+	    }
+	}
+
+}
+
+export namespace plugins {
+
+	export class Record {
+	    PluginID: string;
+	    Version: string;
+	    InstallPath: string;
+	    ContentHash: string;
+	    ManifestJSON: string;
+	    Enabled: boolean;
+	    InstalledAt: string;
+	    UpdatedAt: string;
+
+	    static createFrom(source: any = {}) {
+	        return new Record(source);
+	    }
+
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.PluginID = source["PluginID"];
+	        this.Version = source["Version"];
+	        this.InstallPath = source["InstallPath"];
+	        this.ContentHash = source["ContentHash"];
+	        this.ManifestJSON = source["ManifestJSON"];
+	        this.Enabled = source["Enabled"];
+	        this.InstalledAt = source["InstalledAt"];
+	        this.UpdatedAt = source["UpdatedAt"];
 	    }
 	}
 

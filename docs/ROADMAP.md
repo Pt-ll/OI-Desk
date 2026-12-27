@@ -20,7 +20,7 @@ Phase 0 已完成设计材料、Git/Wails 最小工程初始化、Go/Vue/TypeScr
 
 每个阶段只交付一个明确目标；格式化、相关测试、编译、安全检查和文档更新是阶段完成条件。未通过验收不得进入下一阶段。
 
-当前进度：Phase 0 已完成；Phase 1 的 Task 1（持久化基础）、Task 2（前端基础壳）和 Task 3（设置绑定）已完成；Phase 2 / Task 1（Manifest 与 ZIP 静态安全校验）已完成。下一步是插件注册表与安全安装事务。
+当前进度：Phase 0、Phase 1 和 Phase 2 已完成。Phase 2 覆盖 Manifest、ZIP 安全、注册表、安装事务、权限、私有存储、MessageChannel 会话和 sandboxed iframe 工作区。下一步进入 Phase 3 AI Gateway。
 
 ## 3. 潜在技术风险
 

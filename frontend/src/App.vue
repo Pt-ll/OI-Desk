@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { Greet, ReportFrontendProbe } from '../wailsjs/go/main/App'
 import ErrorNotice from './components/ErrorNotice.vue'
 import SidebarNav from './components/SidebarNav.vue'
+import PluginWorkspace from './components/PluginWorkspace.vue'
 import { normalizeError } from './types/errors'
 import { useShellStore } from './stores/shell'
 
@@ -38,6 +39,7 @@ onUnmounted(() => window.removeEventListener('message', onProbeResult))
       </header>
       <ErrorNotice v-if="shell.error" :error="shell.error" @dismiss="shell.clearError" />
       <section class="hero-card"><div><span class="eyebrow">{{ shell.activeNav.description }}</span><h2>把训练数据留在自己的工作台</h2><p>基础导航和主题系统已就绪，后续模块会在各自阶段逐步接入。</p></div><div class="hero-badge"><strong>Phase 1</strong><span>foundation</span></div></section>
+      <PluginWorkspace v-if="shell.activeRoute === 'plugins'" />
       <section class="workspace-grid">
         <article v-for="item in [{ title: '本地优先', text: '数据默认保存在本机，服务边界保持清晰。', icon: '◉' }, { title: '可扩展', text: 'OJ、插件和 AI 按独立阶段接入。', icon: '◇' }, { title: '可验证', text: '每个阶段都有独立测试和验收条件。', icon: '✓' }]" :key="item.title" class="info-card"><span class="card-icon">{{ item.icon }}</span><h3>{{ item.title }}</h3><p>{{ item.text }}</p></article>
       </section>

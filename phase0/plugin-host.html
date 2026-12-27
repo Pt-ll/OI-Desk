@@ -37,7 +37,7 @@
     channel.port1.postMessage({id:data.id, success:true, data:{theme:'dark'}});
   };
   frame.addEventListener('load', () => {
-    frame.contentWindow.postMessage({type:'init', nonce}, '*', [channel.port2]);
+    frame.contentWindow.postMessage({type:'init', nonce, pluginId}, '*', [channel.port2]);
   }, {once:true});
   frame.src = 'plugin.html';
   document.body.append(frame);

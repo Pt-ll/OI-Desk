@@ -8,6 +8,7 @@ import (
 	"time"
 
 	foundation "github.com/Pt-ll/OI-Desk/backend/app"
+	"github.com/Pt-ll/OI-Desk/backend/plugins"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
@@ -89,6 +90,53 @@ func (a *App) DeleteSetting(key string) error {
 		return errors.New("application foundation is not initialized")
 	}
 	return a.foundation.Settings.Delete(a.ctx, key)
+}
+
+func (a *App) PluginStorageGet(pluginID, key string) (string, error) {
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return "", errors.New("plugin runtime is not initialized")
+	}
+	return a.foundation.Plugins.StorageGet(a.ctx, pluginID, key)
+}
+
+func (a *App) PluginStorageSet(pluginID, key, value string) error {
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return errors.New("plugin runtime is not initialized")
+	}
+	return a.foundation.Plugins.StorageSet(a.ctx, pluginID, key, value)
+}
+
+func (a *App) InstallPlugin(packagePath string) (plugins.Record, error) {
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return plugins.Record{}, errors.New("plugin runtime is not initialized")
+	}
+	return a.foundation.Plugins.Install(a.ctx, packagePath, func(plugins.Manifest) map[string]bool { return map[string]bool{} })
+}
+
+func (a *App) SetPluginEnabled(pluginID string, enabled bool) error {
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return errors.New("plugin runtime is not initialized")
+	}
+	return a.foundation.Plugins.SetEnabled(a.ctx, pluginID, enabled)
+}
+
+func (a *App) SetPluginPermission(pluginID, permission string, granted bool) error {
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return errors.New("plugin runtime is not initialized")
+	}
+	return a.foundation.Plugins.SetPermission(a.ctx, pluginID, permission, granted)
+}
+
+func (a *App) UninstallPlugin(pluginID string, removeData bool) error {
+	if a.foundation == nil || a.foundation.Plugins == nil {
+		return errors.New("plugin runtime is not initialized")
+	}
+	return a.foundation.Plugins.Uninstall(a.ctx, pluginID, removeData)
+}
+
+func (a *App) ListPlugins() ([]plugins.Record, error) {
+	if a.foundation == nil || a.foundation.Plugins == nil { return nil, errors.New("plugin runtime is not initialized") }
+	return a.foundation.Plugins.List(a.ctx)
 }
 
 // ReportFrontendProbe is a Phase 0 diagnostic, removed when Phase 1 begins.
